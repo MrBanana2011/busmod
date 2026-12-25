@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trailer in Full HD – Rheintal Bööööss !!!</title>
+<meta name="description" content="Der Trailer zum Bus-Mod-Pack für den Landwirtschafts-Simulator 25 in Full HD.">
+<meta name="theme-color" content="#07090b">
+<style>
+  :root { --blau: #1b86dd; --led: #ffb02e; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100dvh; background: #07090b; color: #eef4f8; font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(16px, 3vh, 32px); padding: 20px 16px; }
+  h1 { font-size: clamp(24px, 4vw, 46px); color: var(--led); letter-spacing: .03em; text-align: center; text-wrap: balance; }
+  .kino { position: relative; width: min(1920px, 100%, calc((100dvh - 230px) * 2.388)); min-width: min(100%, 420px); aspect-ratio: 1920 / 804; border-radius: 10px; overflow: hidden; background: #000 center / cover no-repeat url(bilder/trailer_bild.jpg); box-shadow: 0 0 0 1px #26323d; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
+  .laden { width: min(620px, 100%); text-align: center; }
+  .linie { position: relative; height: 26px; margin: 0 13px 10px; }
+  .linie::before, .linie i { content: ""; position: absolute; left: 0; top: 10px; height: 6px; border-radius: 3px; background: #26323d; width: 100%; }
+  .linie i { background: var(--blau); width: 0; }
+  .linie b { position: absolute; top: 2px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; border: 5px solid #26323d; background: #07090b; }
+  .linie b.da { border-color: var(--blau); background: #fff; }
+  #text { font-size: 18px; color: #c3d2de; min-height: 1.4em; }
+  .wege { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .wege a { min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 8px; border: 2px solid #3b4a58; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; }
+  .wege a.haupt { background: #1573c0; border-color: #1573c0; } .wege a:hover { border-color: #fff; } a:focus-visible { outline: 4px solid var(--led); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<h1>Rheintal Bööööss !!! Der Trailer</h1>
+<div class="kino"><video id="film" controls playsinline hidden></video></div>
+<div class="laden" id="laden"><div class="linie" id="linie" aria-hidden="true"><i></i></div><p id="text" role="status">Trailer wird geladen …</p></div>
+<nav class="wege"><a class="haupt" href="https://github.com/MrBanana2011/FS25_RheintalBoeoeoess/releases/latest">Mod herunterladen</a><a href="https://github.com/MrBanana2011/FS25_RheintalBoeoeoess">Zur GitHub-Seite</a></nav>
+<script>
+(async () => {
+  // Der Film liegt in fünf Teilen auf dem Server und wird hier zusammengesetzt
+  const TEILE = 5, GROSS = 43614375, $ = id => document.getElementById(id), linie = $("linie"), balken = linie.firstElementChild, film = $("film");
+  const halte = Array.from({ length: TEILE + 1 }, (_, i) => { const b = document.createElement("b"); b.style.left = i / TEILE * 100 + "%"; linie.append(b); return b; });
+  let da = 0; const zeig = () => { const p = Math.min(1, da / GROSS); balken.style.width = p * 100 + "%"; halte.forEach((b, i) => b.classList.toggle("da", p >= i / TEILE - .001)); $("text").textContent = `Trailer wird geladen: ${Math.round(p * 100)} %`; }; zeig();
+  try {
+    const teile = await Promise.all(Array.from({ length: TEILE }, async (_, i) => {
+      const r = await fetch(`trailer/trailer_${i + 1}.bin`); if (!r.ok) throw new Error(r.status); const l = r.body.getReader(), s = [];
+      for (;;) { const { done, value } = await l.read(); if (done) break; s.push(value); da += value.length; zeig(); } return new Blob(s);
+    }));
+    film.src = URL.createObjectURL(new Blob(teile, { type: "video/mp4" })); film.hidden = false; film.poster = "bilder/trailer_bild.jpg"; $("laden").hidden = true; film.play().catch(() => {});
+  } catch { $("text").textContent = "Der Trailer konnte nicht geladen werden. Lade die Seite bitte neu."; }
+})();
+</script>
+</body>
+</html>

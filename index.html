@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Busmod.download – Rheintal Bööööss !!! für LS 25</title>
+<meta name="description" content="Sechs Rheintal-Busse für den Landwirtschafts-Simulator 25. Hier geht es zum Download auf GitHub.">
+<meta name="theme-color" content="#07090b">
+<meta property="og:title" content="Busmod.download">
+<meta property="og:description" content="Sechs Rheintal-Busse für den Landwirtschafts-Simulator 25.">
+<meta property="og:image" content="https://raw.githubusercontent.com/MrBanana2011/FS25_RheintalBoeoeoess/main/bilder/titelbild.jpg">
+<noscript><meta http-equiv="refresh" content="4;url=https://github.com/MrBanana2011/FS25_RheintalBoeoeoess"></noscript>
+<style>
+  :root { --blau: #1b86dd; --blau2: #0e63ad; --lack: #f3f6f8; --glas: #0a1420; --led: #ffb02e; --rand: clamp(10px, 1.6vw, 22px); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: #dfe6eb; color: #10202e; font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; }
+  .bus { position: fixed; inset: 0; display: grid; grid-template-rows: clamp(84px, 17vh, 176px) 1fr clamp(124px, 20vh, 190px); background: linear-gradient(#fdfefe, var(--lack) 55%, #d9e1e7); }
+  .versteckt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .anzeige { position: relative; margin: var(--rand) var(--rand) 0; border-radius: clamp(16px, 3vw, 40px) clamp(16px, 3vw, 40px) 6px 6px; background: #07090b; box-shadow: inset 0 0 0 2px #1b2229, inset 0 -14px 30px #000; }
+
+  .scheibe { position: relative; margin: 6px var(--rand) 0; border-radius: 6px 6px clamp(26px, 6vw, 90px) clamp(26px, 6vw, 90px); overflow: hidden; background: var(--glas); box-shadow: 0 0 0 5px #0b0f13; }
+  .scheibe canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ring { position: absolute; inset: 0; perspective: 1300px; perspective-origin: 50% 34%; transform-style: preserve-3d; }
+  .karte { position: absolute; left: 50%; top: 45%; width: var(--kb); aspect-ratio: 960 / 402; margin-left: calc(var(--kb) / -2); margin-top: calc(var(--kb) * -.21); border-radius: 14px; overflow: hidden; background: #16202a; box-shadow: 0 0 0 3px rgba(255,255,255,.88), 0 26px 50px rgba(0,0,0,.55); will-change: transform, opacity; backface-visibility: visible; }
+  .karte img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .karte::after { content: ""; position: absolute; inset: 0; background: #08111b; opacity: var(--dunkel, 0); }
+  .muenze { position: absolute; left: 50%; top: 58%; width: var(--mb); height: var(--mb); margin: calc(var(--mb) / -2) 0 0 calc(var(--mb) / -2); will-change: transform, opacity; }
+  .muenze img { width: 100%; height: 100%; display: block; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 0 0 5px var(--blau), 0 0 0 8px #0b0f13, 0 24px 46px rgba(0,0,0,.6); }
+  .muenze::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; background: #08111b; opacity: var(--dunkel, 0); }
+  .muenze svg { position: absolute; left: 64.500%; top: 64.500%; width: 37%; height: 37%; }
+  .stoss { position: relative; margin: 0 var(--rand); overflow: hidden; }
+  .streifen { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; background: repeating-linear-gradient(var(--blau) 0 10%, var(--lack) 10% 17%) top / 100% 62% no-repeat, linear-gradient(var(--blau), var(--blau2)) bottom / 100% 40% no-repeat; }
+  .licht { position: absolute; top: 24%; width: clamp(54px, 12vw, 170px); height: clamp(30px, 42%, 72px); background: radial-gradient(circle at 30% 50%, #fff 0 14%, #9fb2c0 16% 26%, transparent 28%), radial-gradient(circle at 70% 50%, #fff 0 14%, #9fb2c0 16% 26%, transparent 28%), #26323d; border: 3px solid #fff; box-shadow: 0 2px 10px rgba(16,32,46,.35); }
+  .licht.l { left: 3%; border-radius: 10px 34px 14px 26px; } .licht.r { right: 3%; border-radius: 34px 10px 26px 14px; transform: none; }
+  .mitte { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .schild { display: inline-flex; align-items: center; gap: .5em; padding: .42em .8em .42em .5em; min-height: 48px; border-radius: 8px; border: 3px solid #10202e; background: #fff; color: #10202e; text-decoration: none; font-weight: 700; font-size: clamp(19px, 2.4vw, 32px); letter-spacing: .04em; box-shadow: 0 4px 0 #0b1721, 0 10px 22px rgba(8,30,50,.35); transition: transform .15s, box-shadow .15s; }
+  .schild svg { width: 1.15em; height: 1.15em; flex: none; }
+  .schild:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #0b1721, 0 14px 26px rgba(8,30,50,.4); } .schild:active { transform: translateY(3px); box-shadow: 0 1px 0 #0b1721; }
+  .schild:focus-visible { outline: 4px solid var(--led); outline-offset: 4px; }
+  .hinweis { padding: 2px 10px; border-radius: 6px; background: rgba(255,255,255,.9); font-size: 13px; color: #24394a; text-align: center; }
+  #vorne { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  @media (max-width: 620px) { .licht { top: 9%; height: 32px; } .streifen { height: 50%; } .hinweis { font-size: 12px; } }
+</style>
+</head>
+<body>
+<main class="bus">
+  <h1 class="versteckt">Busmod.download: Rheintal-Busse für den Landwirtschafts-Simulator 25</h1>
+  <div class="anzeige" id="anzeige" aria-hidden="true"></div>
+  <div class="scheibe" id="scheibe">
+    <canvas id="strasse" aria-hidden="true"></canvas>
+    <div class="ring" id="ring"></div>
+    <canvas id="regen" aria-hidden="true"></canvas>
+  </div>
+  <div class="stoss" id="stoss">
+    <div class="streifen"></div><div class="licht l" id="lichtL"></div><div class="licht r" id="lichtR"></div>
+    <div class="mitte">
+      <a class="schild" href="https://github.com/MrBanana2011/FS25_RheintalBoeoeoess"><svg viewBox="0 0 24 24" fill="none" stroke="#1b86dd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.500 10M4 20.500h16"/></svg>Direkt zum Download</a>
+      <span class="hinweis">Fan-Mod, kein offizielles Produkt der RTB Rheintal Bus AG</span>
+    </div>
+  </div>
+</main>
+<canvas id="vorne" aria-hidden="true"></canvas>
+<script>
+(() => {
+  const ZIEL = "https://github.com/MrBanana2011/FS25_RheintalBoeoeoess", ENDE = 13.2;
+  const BUSSE = [["bus_c2", "Citaro C2", "Linienbus Nr. 37"], ["bus_c2g", "Citaro C2 G", "Gelenkbus Nr. 921"], ["bus_ecitaro", "eCitaro", "Elektrobus Nr. 1"], ["bus_man", "MAN Lion’s City", "Linienbus Nr. 93"], ["bus_sprinter", "Sprinter City 65", "Kleinbus Nr. 17"], ["bus_c2sport", "Citaro C2 Sport", "Chill-Room-Bus mit 700 PS"]];
+  const $ = id => document.getElementById(id), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), weich = x => { x = clamp(x); return x * x * (3 - 2 * x); }, raus = x => 1 - Math.pow(1 - clamp(x), 3), rein = x => Math.pow(clamp(x), 3), mix = (a, b, k) => a + (b - a) * k;
+  const zufall = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+
+  // Leuchtschrift, 5 x 7 Punkte wie bei einer echten Zielanzeige
+  const S = { A: "01110100011000111111100011000110001", B: "11110100011000111110100011000111110", C: "01110100011000010000100001000101110", D: "11110100011000110001100011000111110", E: "11111100001000011110100001000011111", G: "01110100011000010111100011000101111", H: "10001100011000111111100011000110001", I: "11111001000010000100001000010011111", L: "10000100001000010000100001000011111", M: "10001110111010110101100011000110001", N: "10001110011010110011100011000110001", O: "01110100011000110001100011000101110", R: "11110100011000111110101001001010001", S: "01111100001000001110000010000111110", T: "11111001000010000100001000010000100", U: "10001100011000110001100011000101110", W: "10001100011000110101101011101110001", "Ä": "01010000000111010001111111000110001", ".": "00000000000000000000000000110001100", " ": "0".repeat(35) };
+  function punkte(text) { const p = []; let x = 0; for (const c of text) { const b = S[c]; for (let i = 0; i < 35; i++) if (b[i] === "1") p.push([x + i % 5, Math.floor(i / 5)]); x += c === " " ? 4 : c === "." ? 5 : 6; } return { p, w: x - 1 }; }
+  const T1 = punkte("BUSMOD.DOWNLOAD"), T2 = punkte("NÄCHSTER HALT"), T3 = punkte("GITHUB");
+  const riese = []; for (const [x, y] of T3.p) for (let i = 0; i < 9; i++) riese.push([x + (i % 3 - 1) * .32, y + (Math.floor(i / 3) - 1) * .32]);
+  const N = riese.length, teil = Array.from({ length: N }, (_, i) => ({ v: zufall(), w: zufall() * 6.283, d: zufall(), a: T1.p[i % T1.p.length], b: T2.p[i % T2.p.length], c: riese[i], e1: i < T1.p.length, e2: i < T2.p.length }));
+
+  const strasse = $("strasse"), regen = $("regen"), vorne = $("vorne"), cs = strasse.getContext("2d"), cr = regen.getContext("2d"), cv = vorne.getContext("2d"); let dpr, W, H, gw, gh, box, sig, tropfen, sprite, kb, R, mb, M;
+  const karten = BUSSE.map(([b, n]) => { const d = document.createElement("div"); d.className = "karte"; const i = new Image(); i.src = `bilder/${b}.jpg`; i.alt = n; i.decoding = "async"; d.append(i); $("ring").append(d); return d; });
+  const ABZ = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.500" fill="#1b86dd" stroke="#fff" stroke-width="3"/><path fill="#fff" d="M12 11.500a2.500 2.500 0 0 1 2.500-2.500h11a2.500 2.500 0 0 1 2.500 2.500V27h-2v2.500h-3V27h-6v2.500h-3V27h-2z"/><path fill="#1b86dd" d="M14 12.500h12V20H14z"/><circle cx="15.300" cy="23.500" r="1.400" fill="#1b86dd"/><circle cx="24.700" cy="23.500" r="1.400" fill="#1b86dd"/></svg>`;
+  const muenzen = [[1, "Profilbild"], [2, "Mr. Banana 2011"], [3, "Profilbild mit drei Mofas"]].map(([nr, n]) => { const d = document.createElement("div"); d.className = "muenze"; const b = new Image(); b.src = `bilder/profil_${nr}.jpg`; b.alt = n; d.append(b); d.insertAdjacentHTML("beforeend", ABZ); $("ring").append(d); return d; });
+
+  function groesse() {
+    dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; box = $("scheibe").getBoundingClientRect(); sig = $("anzeige").getBoundingClientRect(); gw = box.width; gh = box.height;
+    for (const [c, x, w, h] of [[strasse, cs, gw, gh], [regen, cr, gw, gh], [vorne, cv, W, H]]) { c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    kb = Math.min(gw * .3, gh * .62, 380); if (gw < 620) kb = Math.min(gw * .46, gh * .5); R = Math.min(gw * .5, kb * 1.75); mb = Math.min(gw * .3, gh * .44, 270); if (gw < 620) mb = Math.min(gw * .44, gh * .36); M = Math.min(gw * .34, mb * 1.45); for (const [n, w] of [["--kb", kb], ["--mb", mb]]) document.documentElement.style.setProperty(n, w + "px");
+    tropfen = Array.from({ length: Math.round(gw * gh / 2600) }, () => [zufall() * gw, zufall() * gh, 1.2 + zufall() * zufall() * 6]);
+    sprite = document.createElement("canvas"); sprite.width = sprite.height = 64; const g = sprite.getContext("2d"), q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, "#fff4d2"); q.addColorStop(.26, "#ffc14d"); q.addColorStop(.4, "rgba(255,150,20,.55)"); q.addColorStop(1, "rgba(255,120,0,0)"); g.fillStyle = q; g.fillRect(0, 0, 64, 64);
+  }
+
+  // Abendstrasse im Tal; weg = gefahrene Strecke, tempo = 0 bis 1
+  const berge = Array.from({ length: 34 }, (_, i) => .35 + .4 * Math.abs(Math.sin(i * 1.7) * .6 + Math.sin(i * .63 + 1) * .5) + zufall() * .16);
+  function zeichneStrasse(weg, tempo) {
+    const hz = gh * .46, m = gw / 2; let g = cs.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, "#0d2036"); g.addColorStop(.62, "#2d5c86"); g.addColorStop(1, "#e3a56b"); cs.fillStyle = g; cs.fillRect(0, 0, gw, hz + 1);
+    for (const [k, c, h, v] of [[0, "#23435f", .34, 0], [9, "#142c3e", .2, .5]]) { cs.fillStyle = c; cs.beginPath(); cs.moveTo(0, hz); for (let i = 0; i <= 16; i++) { const x = i / 16, tal = .35 + 1.3 * Math.pow(Math.abs(x - .5) * 2, 1.1); cs.lineTo(x * gw, hz - gh * h * berge[(i + k) % 34] * tal); } cs.lineTo(gw, hz); cs.fill(); }
+    g = cs.createLinearGradient(0, hz, 0, gh); g.addColorStop(0, "#2c4a35"); g.addColorStop(1, "#0d1c14"); cs.fillStyle = g; cs.fillRect(0, hz, gw, gh - hz);
+    const b = gw * .62, tief = gh - hz, px = z => 1 / z; const zeile = z => hz + tief * px(z), halb = z => b * px(z); // z = 1 vorne
+    g = cs.createLinearGradient(0, hz, 0, gh); g.addColorStop(0, "#54616b"); g.addColorStop(1, "#1d252c"); cs.fillStyle = g; cs.beginPath(); cs.moveTo(m, hz); cs.lineTo(m + b, gh); cs.lineTo(m - b, gh); cs.fill();
+    cs.strokeStyle = "rgba(240,246,250,.75)"; for (const s of [-1, 1]) { cs.beginPath(); cs.moveTo(m, hz); cs.lineTo(m + s * b * .93, gh); cs.lineTo(m + s * b * .90, gh); cs.closePath(); cs.fillStyle = "rgba(240,246,250,.75)"; cs.fill(); }
+    cs.fillStyle = "rgba(245,249,252,.9)"; const L = 1.6; for (let i = 0; i < 26; i++) { const z0 = 1 + i * L - (weg % L), z1 = z0 + L * mix(.45, .8, tempo); if (z1 < 1) continue; const a = Math.max(1, z0), y0 = zeile(a), y1 = zeile(z1), w0 = halb(a) * .022, w1 = halb(z1) * .022; cs.beginPath(); cs.moveTo(m - w0, y0); cs.lineTo(m + w0, y0); cs.lineTo(m + w1, y1); cs.lineTo(m - w1, y1); cs.fill(); }
+    if (tempo > .02) { cs.save(); cs.globalCompositeOperation = "lighter"; cs.lineCap = "round"; for (let i = 0; i < 110; i++) { const w = i * 2.39996, sp = .5 + (i * 37 % 50) / 50, u = ((weg * .05 * sp + Math.abs(Math.sin(i * 127.1) * 437.58)) % 1), r0 = Math.pow(u, 2.2) * gw * .85, len = (18 + r0 * .55) * tempo, c = Math.cos(w), s = Math.sin(w) * .72; cs.strokeStyle = i % 3 ? `rgba(120,190,255,${.55 * tempo * u})` : `rgba(255,190,90,${.75 * tempo * u})`; cs.lineWidth = 1 + 4 * u; cs.beginPath(); cs.moveTo(m + c * r0, hz + s * r0); cs.lineTo(m + c * (r0 + len), hz + s * (r0 + len)); cs.stroke(); } cs.restore(); }
+  }
+
+  // Regen auf der Scheibe; die Wischer putzen ihn weg
+  const wisch = t => t < .7 ? 0 : t < 1.75 ? weich((t - .7) / 1.05) : t < 2.7 ? 1 - weich((t - 1.75) / .95) : 0;
+  function zeichneRegen(t) {
+    cr.clearRect(0, 0, gw, gh); const k = wisch(t), lang = Math.min(gh * .92, gw * .5), arme = [[gw * .14, gh * .985], [gw * .6, gh * .985]];
+    if (t < 1.75) { cr.fillStyle = "rgba(150,180,205,.34)"; cr.fillRect(0, 0, gw, gh); for (const [x, y, r] of tropfen) { cr.fillStyle = "rgba(225,240,250,.5)"; cr.beginPath(); cr.ellipse(x, y + t * r * 2, r, r * 1.25, 0, 0, 7); cr.fill(); cr.fillStyle = "rgba(20,40,60,.35)"; cr.beginPath(); cr.arc(x + r * .2, y + t * r * 2 + r * .3, r * .5, 0, 7); cr.fill(); }
+      if (t > .7) { cr.save(); cr.globalCompositeOperation = "destination-out"; const f = weich((t - 1.35) / .4); if (f > 0) { cr.fillStyle = `rgba(0,0,0,${f})`; cr.fillRect(0, 0, gw, gh); } cr.fillStyle = "#000"; for (const [x, y] of arme) { cr.beginPath(); cr.moveTo(x, y); cr.arc(x, y, lang, -.08 - 1.75 * k, 0); cr.fill(); } cr.restore(); } }
+    for (const [x, y] of arme) { const w = -.08 - 1.75 * k, ex = x + Math.cos(w) * lang, ey = y + Math.sin(w) * lang; cr.strokeStyle = "#05080b"; cr.lineCap = "round"; cr.lineWidth = 7; cr.beginPath(); cr.moveTo(x, y); cr.lineTo(mix(x, ex, .62), mix(y, ey, .62)); cr.stroke(); cr.lineWidth = 4; cr.beginPath(); cr.moveTo(mix(x, ex, .22), mix(y, ey, .22)); cr.lineTo(ex, ey); cr.stroke(); }
+  }
+
+  // Anzeige und Funken
+  function raster(t, b) { const p = Math.min((b.width - 24) / (Math.max(t.w, 88) + 4), (b.height - 14) / 9.5); return { p, x: b.left + b.width / 2 - (t.w - 1) * p / 2, y: b.top + b.height / 2 - 3 * p }; }
+  function zeichneVorne(t) {
+    cv.clearRect(0, 0, W, H); const r1 = raster(T1, sig), r2 = raster(T2, sig), p = r1.p, cols = Math.floor((sig.width - 20) / p), rows = 9, gx = r1.x - Math.floor((r1.x - sig.left - 8) / p) * p, gy = r1.y - p; cv.save(); cv.beginPath(); cv.roundRect(sig.left + 4, sig.top + 4, sig.width - 8, sig.height - 8, [Math.min(36, Math.max(12, W * .03 - 4)), Math.min(36, Math.max(12, W * .03 - 4)), 4, 4]); cv.clip(); cv.fillStyle = "#1c1a15"; cv.beginPath(); for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const X = gx + x * p, Y = gy + y * p; if (X > sig.right - 9) continue; cv.moveTo(X + p * .3, Y); cv.arc(X, Y, p * .3, 0, 7); } cv.fill(); cv.restore();
+    const k3 = Math.min(gw * .84 / T3.w, gh * .56 / 7), ox = box.left + gw / 2 - (T3.w - 1) * k3 / 2, oy = box.top + gh * .46 - 3 * k3; cv.save(); cv.globalCompositeOperation = "lighter"; const wechsel = 8.7, sprung = 10.15;
+    for (let i = 0; i < N; i++) {
+      const q = teil[i], ax = r1.x + q.a[0] * p, ay = r1.y + q.a[1] * p, bx = r2.x + q.b[0] * r2.p, by = r2.y + q.b[1] * r2.p; let x = ax, y = ay, s = p * 1.25, al = q.e1 ? clamp((t - .12 - q.a[0] / 88 * .5) * 9) : 0; if (t < .8 && q.v > .86) al *= Math.sin(t * 60 + q.w) > 0 ? 1 : .15;
+      if (t > wechsel) { const u = weich((t - wechsel - q.d * .25) / .55), h = Math.sin(u * Math.PI) * p * 2.2; x = mix(ax, bx, u) + Math.cos(q.w) * h; y = mix(ay, by, u) + Math.sin(q.w) * h * .5; al = mix(q.e1 ? 1 : 0, q.e2 ? 1 : 0, u); }
+      if (t > sprung) { const u = clamp((t - sprung - q.d * .45) / 1.0), e = weich(u), h = Math.sin(u * Math.PI) * gh * (.16 + .3 * q.v), beben = 1 + .012 * Math.sin(t * 9 + q.w); x = mix(bx, ox + q.c[0] * k3, e) + Math.cos(q.w + u * 5) * h * 1.5; y = mix(by, oy + q.c[1] * k3, e) + Math.sin(q.w + u * 5) * h * .8; al = mix(q.e2 ? 1 : 0, 1, clamp(u * 5)); s = mix(p * 1.25, k3 * .5, e) * beben; const z = rein((t - 12.35) / .85); if (z > 0) { const cx = box.left + gw / 2, cy = box.top + gh * .46; x = cx + (x - cx) * (1 + z * 5); y = cy + (y - cy) * (1 + z * 5); s *= 1 + z * 4; } }
+      if (al > .01) { cv.globalAlpha = al; cv.drawImage(sprite, x - s, y - s, s * 2, s * 2); }
+    }
+    cv.restore();
+    // Scheinwerfer: gehen an, blenden am Schluss auf
+    const an = weich((t - .15) / .35) * .55 + weich((t - 9.6) / 2.2) * .45, voll = rein((t - 11.7) / 1.35); cv.save(); cv.globalCompositeOperation = "lighter"; for (const id of ["lichtL", "lichtR"]) { const l = $(id).getBoundingClientRect(), x = l.left + l.width / 2, y = l.top + l.height / 2, r = l.width * (.75 + .5 * an) + voll * Math.max(W, H) * 1.5, g = cv.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,252,238,${an})`); g.addColorStop(.25, `rgba(255,240,205,${an * mix(.35, .9, voll)})`); g.addColorStop(1, "rgba(255,235,190,0)"); cv.fillStyle = g; cv.fillRect(0, 0, W, H); } cv.restore();
+    const weiss = weich((t - 12.55) / .6); if (weiss > 0) { cv.fillStyle = `rgba(255,255,255,${weiss})`; cv.fillRect(0, 0, W, H); }
+  }
+
+  // Drehung: vorne die drei Profilbilder, dahinter gegenläufig die Busse, am Schluss immer schneller
+  const schub = t => Math.pow(Math.max(0, t - 8.3), 3), winkel = t => { const g = Math.max(0, t - 2.2) * 1.03; const n = muenzen.length; return -(g - Math.sin(g * n) / n * .6) - schub(t) * 3.6; };
+  function zeichneRing(t) {
+    const da = raus((t - 1.1) / 1.3), weg = rein((t - 9.1) / 1.45), auf = 1 + .25 * weich((t - 8.3) / .7), wb = t * .42 + schub(t) * 2.4, wm = winkel(t);
+    karten.forEach((k, i) => { const a = wb + i * Math.PI / 3, c = Math.cos(a), s = Math.sin(a), r = R * da * (1 - weg) * auf, z = (c - 1) * r * .8 - 260 - weg * 5200, y = -gh * .235 + c * gh * .03; k.style.transform = `translate3d(${(s * r * 1.1).toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(s * -30).toFixed(1)}deg) rotateZ(${(weg * 50 * (i % 2 ? 1 : -1)).toFixed(1)}deg)`; k.style.opacity = clamp(da * 1.5) * (1 - weich((weg - .75) / .25)); k.style.setProperty("--dunkel", (.12 + (1 - c) * .3).toFixed(2)); k.style.zIndex = Math.round((c + 1) * 50); });
+    muenzen.forEach((k, i) => { const an = raus((t - 1.35 - i * .16) / 1.1), a = wm + i * Math.PI * 2 / muenzen.length, c = Math.cos(a), s = Math.sin(a), r = M * an * (1 - weg) * auf, z = (c - 1) * r * .9 + 60 - weg * 4600, y = (1 - an) * gh * .7 - (1 - c) * gh * .02 + Math.sin(t * 1.6 + i * 2) * 5; k.style.transform = `translate3d(${(s * r * 1.12).toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${((1 - an) * 540 + s * -22 + weg * 900).toFixed(1)}deg)`; k.style.opacity = clamp(an * 3) * (1 - weich((weg - .75) / .25)); k.style.setProperty("--dunkel", ((1 - c) * .22).toFixed(2)); k.style.zIndex = 200 + Math.round((c + 1) * 50); });
+  }  const strecke = t => t * 1.1 + Math.pow(Math.max(0, t - 8.4), 3) * 2.4;
+  function zeig(t) { zeichneStrasse(strecke(t), weich((t - 8.6) / 2.6)); zeichneRing(t); zeichneRegen(t); zeichneVorne(t); const r = weich((t - 9.4) / 2) * (t < 12.6 ? 1 : 0); document.querySelector(".bus").style.transform = r ? `translate(${(Math.sin(t * 71) * 2.2 * r).toFixed(1)}px,${(Math.sin(t * 93) * 1.8 * r).toFixed(1)}px)` : ""; }
+
+  addEventListener("resize", () => { groesse(); if (still || fertig) zeig(still || ENDE); }); addEventListener("pageshow", e => { if (e.persisted) location.reload(); }); groesse(); let still = 0, start = null, fertig = false; const los = () => { if (!fertig) { fertig = true; location.replace(ZIEL); } };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { still = 2.35; zeig(still); setTimeout(los, 6000); return; }
+  window.film = { zeig: t => { still = t; zeig(t); }, weiter: () => { still = 0; start = null; } };
+  const bild = z => { if (!still) { if (start === null) start = z; const t = (z - start) / 1000; zeig(Math.min(t, ENDE)); if (t >= ENDE) { los(); return; } } requestAnimationFrame(bild); };
+  Promise.race([Promise.all([...karten, ...muenzen].map(k => k.firstChild.decode().catch(() => {}))), new Promise(r => setTimeout(r, 2500))]).then(() => requestAnimationFrame(bild));
+})();
+</script>
+</body>
+</html>
