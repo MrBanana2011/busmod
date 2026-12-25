@@ -136,10 +136,10 @@
   }  const strecke = t => t * 1.1 + Math.pow(Math.max(0, t - 8.4), 3) * 2.4;
   function zeig(t) { zeichneStrasse(strecke(t), weich((t - 8.6) / 2.6)); zeichneRing(t); zeichneRegen(t); zeichneVorne(t); const r = weich((t - 9.4) / 2) * (t < 12.6 ? 1 : 0); document.querySelector(".bus").style.transform = r ? `translate(${(Math.sin(t * 71) * 2.2 * r).toFixed(1)}px,${(Math.sin(t * 93) * 1.8 * r).toFixed(1)}px)` : ""; }
 
-  addEventListener("resize", () => { groesse(); if (still || fertig) zeig(still || ENDE); }); addEventListener("pageshow", e => { if (e.persisted) location.reload(); }); groesse(); let still = 0, start = null, fertig = false; const los = () => { if (!fertig) { fertig = true; location.replace(ZIEL); } };
+  addEventListener("resize", () => { groesse(); if (still || fertig) zeig(still || ENDE); }); addEventListener("pageshow", e => { if (e.persisted) location.reload(); }); groesse(); let still = 0, start = null, lauf = 0, fertig = false; const los = () => { if (!fertig) { fertig = true; location.replace(ZIEL); } };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { still = 2.35; zeig(still); setTimeout(los, 6000); return; }
   window.film = { zeig: t => { still = t; zeig(t); }, weiter: () => { still = 0; start = null; } };
-  const bild = z => { if (!still) { if (start === null) start = z; const t = (z - start) / 1000; zeig(Math.min(t, ENDE)); if (t >= ENDE) { los(); return; } } requestAnimationFrame(bild); };
+  const bild = z => { if (!still) { if (start === null) { start = z; lauf = 0; } lauf += Math.min(.1, (z - start) / 1000); start = z; const t = lauf; zeig(Math.min(t, ENDE)); if (t >= ENDE) { los(); return; } } requestAnimationFrame(bild); };
   Promise.race([Promise.all([...karten, ...muenzen].map(k => k.firstChild.decode().catch(() => {}))), new Promise(r => setTimeout(r, 2500))]).then(() => requestAnimationFrame(bild));
 })();
 </script>
