@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mod herunterladen – Rheintal Bööööss !!!</title>
+<meta name="description" content="Das Bus-Mod-Pack für den Landwirtschafts-Simulator 25 herunterladen.">
+<meta name="theme-color" content="#07090b">
+<style>
+  :root { --blau: #1b86dd; --led: #ffb02e; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100dvh; background: #07090b; color: #eef4f8; font-family: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(16px, 3vh, 32px); padding: 20px 16px; }
+  h1 { font-size: clamp(24px, 4vw, 46px); color: var(--led); letter-spacing: .03em; text-align: center; text-wrap: balance; }
+  .laden { width: min(620px, 100%); text-align: center; }
+  .linie { position: relative; height: 26px; margin: 0 13px 10px; }
+  .linie::before, .linie i { content: ""; position: absolute; left: 0; top: 10px; height: 6px; border-radius: 3px; background: #26323d; width: 100%; }
+  .linie i { background: var(--blau); width: 0; }
+  .linie b { position: absolute; top: 2px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; border: 5px solid #26323d; background: #07090b; }
+  .linie b.da { border-color: var(--blau); background: #fff; }
+  #text { font-size: 18px; color: #c3d2de; min-height: 1.4em; }
+  .wege { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .wege a { min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 8px; border: 2px solid #3b4a58; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; }
+  .wege a.haupt { background: #1573c0; border-color: #1573c0; } .wege a:hover { border-color: #fff; } a:focus-visible { outline: 4px solid var(--led); outline-offset: 3px; }
+  img { width: min(860px, 100%); height: auto; border-radius: 10px; display: block; }
+  #start { min-height: 64px; padding: 0 34px; border: 0; border-radius: 10px; background: #1f8a43; color: #fff; font: 700 24px "Bahnschrift", "DIN Alternate", "Roboto Condensed", system-ui, sans-serif; cursor: pointer; } #start:hover { background: #26a04f; } #start:disabled { background: #2c3a45; cursor: default; } #start:focus-visible { outline: 4px solid var(--led); outline-offset: 3px; }
+  .info { color: #c3d2de; font-size: 17px; text-align: center; } ol { max-width: 620px; padding-left: 1.4em; line-height: 1.6; font-size: 17px; color: #dbe6ee; } code { overflow-wrap: anywhere; color: #ffd48a; }
+</style>
+</head>
+<body>
+<h1>Rheintal Bööööss !!! herunterladen</h1>
+<img src="https://raw.githubusercontent.com/MrBanana2011/FS25_RheintalBoeoeoess/main/bilder/titelbild.jpg" width="1920" height="804" alt="Rheintal Bööööss !!! Das Bus-Mod-Pack">
+<button id="start" type="button">Mod herunterladen</button>
+<p class="info">Version 1.3.1.0 · 41 MB · Zip-Datei</p>
+<div class="laden" id="laden" hidden><div class="linie" id="linie" aria-hidden="true"><i></i></div><p id="text" role="status"></p></div>
+<ol><li>Die Zip-Datei nicht entpacken.</li><li>Leg sie in diesen Ordner: <code>Dokumente\My Games\FarmingSimulator2025\mods</code></li><li>Starte das Spiel und wähle den Mod beim Spielstand aus.</li></ol>
+<nav class="wege"><a href="https://github.com/MrBanana2011/FS25_RheintalBoeoeoess">Zur GitHub-Seite</a><a href="trailer.html">Trailer ansehen</a></nav>
+<script>
+(() => {
+  // Die Zip liegt in Teilen auf dem Server. Sie wird hier zusammengesetzt und geprüft.
+  const NAME = "FS25_RheintalBoeoeoess.zip", TEILE = 5, GROSS = 40875601, PRUEF = "9980ffe657b72294a665ac47c934f0fc1fc8dde8cdf81c76f5b479276e90d69a", $ = id => document.getElementById(id), linie = $("linie"), knopf = $("start");
+  const halte = Array.from({ length: TEILE + 1 }, (_, i) => { const b = document.createElement("b"); b.style.left = i / TEILE * 100 + "%"; linie.append(b); return b; }); let url = null;
+  const speichern = () => { const a = document.createElement("a"); a.href = url; a.download = NAME; document.body.append(a); a.click(); a.remove(); };
+  knopf.addEventListener("click", async () => {
+    if (url) { speichern(); return; } knopf.disabled = true; $("laden").hidden = false; let da = 0;
+    const zeig = () => { const p = Math.min(1, da / GROSS); linie.firstElementChild.style.width = p * 100 + "%"; halte.forEach((b, i) => b.classList.toggle("da", p >= i / TEILE - .001)); $("text").textContent = "Mod wird geladen: " + Math.round(p * 100) + " %"; }; zeig();
+    try {
+      const teile = await Promise.all(Array.from({ length: TEILE }, async (_, i) => { const r = await fetch("mod/mod_" + (i + 1) + ".bin?v=" + PRUEF.slice(0, 8)); if (!r.ok) throw new Error(r.status); const l = r.body.getReader(), s = []; for (;;) { const { done, value } = await l.read(); if (done) break; s.push(value); da += value.length; zeig(); } return new Blob(s); }));
+      const zip = new Blob(teile, { type: "application/zip" }), h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", await zip.arrayBuffer()))].map(x => x.toString(16).padStart(2, "0")).join(""); if (h !== PRUEF) throw new Error("Prüfsumme");
+      url = URL.createObjectURL(zip); speichern(); $("text").textContent = "Fertig. Die Datei " + NAME + " liegt in deinem Download-Ordner."; knopf.textContent = "Nochmals speichern";
+    } catch { $("text").textContent = "Das Herunterladen hat nicht geklappt. Versuch es bitte nochmals."; }
+    knopf.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>
